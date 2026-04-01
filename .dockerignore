@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+.idea
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.env
+agent-transcripts
+terminals

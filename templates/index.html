@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ввод данных</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .input-group { margin-bottom: 10px; }
+        button { cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Динамическая форма</h2>
+    <form method="POST">
+        <div id="inputs-wrapper">
+            <div class="input-group">
+                <input type="text" name="name_0" placeholder="Введите имя" required>
+            </div>
+        </div>
+
+        <button type="button" id="add-input">✚ Добавить поле</button>
+        <hr>
+        <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px;">
+            Отправить в базу (JSONB)
+        </button>
+    </form>
+
+    <script>
+        $(document).ready(function() {
+            let counter = 1;
+
+            $('#add-input').click(function() {
+                let html = `
+                    <div class="input-group">
+                        <input type="text" name="name_${counter}" placeholder="Имя ${counter}">
+                        <button type="button" class="remove-btn">x</button>
+                    </div>`;
+                $('#inputs-wrapper').append(html);
+                counter++;
+            });
+
+            $(document).on('click', '.remove-btn', function() {
+                $(this).parent().remove();
+            });
+        });
+    </script>
+</body>
+</html>
+

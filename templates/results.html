@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты</title>
+    <style>
+        .record-card {
+            border: 1px solid #333;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f4f4f4;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h2>Содержимое таблицы dynamic_inputs</h2>
+    <a href="/">← Вернуться к заполнению</a>
+    <hr>
+
+    {% for row in records %}
+        <div class="record-card">
+            <strong>ID: {{ row.id }}</strong> <br>
+            <strong>JSON Data:</strong>
+            <pre>{{ row.data | tojson(indent=4) }}</pre>
+        </div>
+    {% else %}
+        <p>В базе пока пусто.</p>
+    {% endfor %}
+</body>
+</html>
